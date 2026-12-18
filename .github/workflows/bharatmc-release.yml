@@ -19,7 +19,7 @@ jobs:
       - run: ./gradlew build --no-daemon
       - id: rel
         run: |
-          JAR=$(find . -path "*/build/libs/PlaceholderAPI-*.jar" -o -path "build/libs/PlaceholderAPI-*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" ! -name "*-dev.jar" | head -n 1)
+          JAR=$(find . \( -path "*/build/libs/PlaceholderAPI-*.jar" -o -path "build/libs/PlaceholderAPI-*.jar" \) ! -name "*-sources.jar" ! -name "*-javadoc.jar" ! -name "*-dev.jar" | head -n 1)
           test -f "$JAR"
           sha256sum "$JAR" > "${JAR}.sha256"
           SHORT_SHA=$(git rev-parse --short HEAD)
